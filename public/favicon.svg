@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="12" fill="#0B2D62"/>
+  <rect y="54" width="64" height="10" rx="2" fill="#F9B500"/>
+  <!-- Truck body -->
+  <path d="M10 20h26v22H10z" fill="#f3f5f9"/>
+  <path d="M10 38h26v4H10z" fill="#F9B500"/>
+  <!-- Cab -->
+  <path d="M37 28h10l6 8v6H37z" fill="#F9B500"/>
+  <path d="M39 30h7l4 6h-11z" fill="#0B2D62"/>
+  <!-- Chassis / Wheels -->
+  <circle cx="18" cy="46" r="4.5" fill="#071d42" stroke="#F9B500" stroke-width="1.5"/>
+  <circle cx="30" cy="46" r="4.5" fill="#071d42" stroke="#F9B500" stroke-width="1.5"/>
+  <circle cx="48" cy="46" r="4.5" fill="#071d42" stroke="#F9B500" stroke-width="1.5"/>
+</svg>

@@ -1,0 +1,14 @@
+﻿{
+    "version":  2,
+    "functions":  {
+                      "api/index.js":  {
+                                           "includeFiles":  "{public/**,supabase/schema.sql,node_modules/html2pdf.js/dist/html2pdf.bundle.min.js}"
+                                       }
+                  },
+    "rewrites":  [
+                     {
+                         "source":  "/(.*)",
+                         "destination":  "/api/index"
+                     }
+                 ]
+}

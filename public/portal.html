@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Daily Haulage — Client &amp; Fleet Partner Portal</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32x32.png">
+  <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
+  <link rel="stylesheet" href="/css/app.css">
+  <script src="/vendor/html2pdf.bundle.min.js" defer></script>
+</head>
+<body>
+  <div id="login" hidden>
+    <form id="lf">
+      <div style="display:flex;align-items:center;gap:10px">
+        <img src="/assets/images/icon-192.png" alt="DH" style="width:36px;height:36px;border-radius:6px">
+        <div>
+          <h1 style="margin:0;font-size:20px">Daily Haulage Portal</h1>
+          <p class="sub" style="margin:0">Client &amp; Fleet Partner Login</p>
+        </div>
+      </div>
+      <label>Login ID / Email
+        <input name="u" required autocomplete="username" autofocus>
+      </label>
+      <label>Password
+        <input name="p" type="password" required autocomplete="current-password">
+      </label>
+      <p class="err" id="lerr" style="margin:0"></p>
+      <button class="btn pri" type="submit">Sign in to Portal</button>
+      <div style="border-top:1px solid var(--line);padding-top:10px;margin-top:4px;font-size:13px;color:var(--mute);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap">
+        <a href="/onboard?type=client" style="color:var(--info);text-decoration:none">New Client Signup ↗</a>
+        <a href="/onboard?type=fleet" style="color:var(--info);text-decoration:none">New Fleet Signup ↗</a>
+        <a href="/" style="color:var(--mute);text-decoration:none">Staff Login</a>
+      </div>
+    </form>
+  </div>
+
+  <div id="app" hidden>
+    <aside>
+      <div class="brand">
+        <div style="display:flex;align-items:center;gap:10px">
+          <img src="/assets/images/icon-192.png" alt="DH" style="width:32px;height:32px;border-radius:6px;object-fit:contain;background:#fff;padding:2px">
+          <div>
+            Daily Haulage
+            <small id="portalKindLabel">Partner Portal</small>
+          </div>
+        </div>
+      </div>
+      <div id="nav" style="display:contents"></div>
+      <div class="sp"></div>
+      <div id="who"></div>
+      <button class="nav-btn" id="themeBtn" type="button">Theme: Auto</button>
+      <button class="nav-btn" id="cpw" type="button">Change password</button>
+      <button class="nav-btn" id="out" type="button">Sign out</button>
+    </aside>
+
+    <div class="content-wrap">
+      <header class="topbar">
+        <div style="font-weight:700" id="topbarTitle">Portal</div>
+        <div style="flex:1"></div>
+        <button class="btn sm pri" id="portalPrimaryAction" type="button" hidden>+ Request Booking</button>
+      </header>
+      <main id="m"></main>
+    </div>
+  </div>
+
+  <dialog id="dlg"><form id="frm"></form></dialog>
+  <div id="drawerHost" class="drawer-backdrop" hidden>
+    <div class="drawer">
+      <div class="drawer-head">
+        <div>
+          <h2 id="drawerTitle" style="margin:0"></h2>
+          <small id="drawerSub" style="color:var(--mute)"></small>
+        </div>
+        <button class="btn sm" id="drawerClose" type="button">Close</button>
+      </div>
+      <div class="drawer-body" id="drawerBody"></div>
+    </div>
+  </div>
+  <div id="toasts"></div>
+
+  <script type="module" src="/js/portal.js"></script>
+</body>
+</html>
+
