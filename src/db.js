@@ -72,6 +72,9 @@ if (isPg) {
 
   const pool = new Pool({
     connectionString: DATABASE_URL,
+    max: 1,
+    idleTimeoutMillis: 10000,
+    connectionTimeoutMillis: 10000,
     ssl: DATABASE_URL.includes('localhost') || DATABASE_URL.includes('127.0.0.1')
       ? false
       : { rejectUnauthorized: false },
