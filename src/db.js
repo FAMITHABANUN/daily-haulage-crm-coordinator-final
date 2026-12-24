@@ -1,4 +1,4 @@
-﻿const fs = require('fs');
+const fs = require('fs');
 const path = require('path');
 const bcrypt = require('bcryptjs');
 
@@ -25,7 +25,6 @@ function loadEnv() {
 loadEnv();
 
 const dataDir = path.join(__dirname, '..', 'data');
-fs.mkdirSync(dataDir, { recursive: true });
 
 const rawDbUrl = (process.env.DATABASE_URL || '').trim();
 const isPg = /^postgres(ql)?:\/\//i.test(rawDbUrl);
@@ -119,6 +118,7 @@ if (isPg) {
     },
   };
 } else {
+  fs.mkdirSync(dataDir, { recursive: true });
   const Database = require('better-sqlite3');
   const sqlite = new Database(path.join(dataDir, 'crm.db'));
   sqlite.pragma('journal_mode = WAL');
